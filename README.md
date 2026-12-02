@@ -172,7 +172,7 @@ Two years in, I've shipped across web, mobile and messaging channels. I care abo
   <a href="#readme"><img src="assets/languages.svg" width="100%" alt="Top languages by bytes: JavaScript, TypeScript, Python, CSS and HTML" /></a>
 </p>
 
-<p align="center"><sub>Activity cards are generated from the GitHub API. A large share of my recent work lives in private repositories.</sub></p>
+<p align="center"><sub>Activity cards are generated from the GitHub API and refresh automatically. A large share of my recent work lives in private repositories.</sub></p>
 
 <p align="center"><a href="#readme"><img src="assets/headers/connect.svg" alt="Let's Connect" width="700" /></a></p>
 

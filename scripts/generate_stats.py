@@ -67,11 +67,28 @@ def graphql(query: str) -> dict:
 
 
 def repos() -> list[dict]:
+    """All owned repos. Falls back to the public listing when the token cannot
+    see private repositories (e.g. the default Actions GITHUB_TOKEN)."""
     items: list[dict] = []
+    page = 1
+    try:
+        while True:
+            batch, header = get(
+                f"{API}/user/repos?per_page=30&page={page}&affiliation=owner&sort=pushed"
+            )
+            items.extend(batch)
+            if len(batch) < 30 or 'rel="next"' not in header.get("Link", ""):
+                break
+            page += 1
+        if len(items) >= 5:
+            return items
+    except (urllib.error.HTTPError, urllib.error.URLError):
+        pass
+    items = []
     page = 1
     while True:
         batch, header = get(
-            f"{API}/user/repos?per_page=30&page={page}&affiliation=owner&sort=pushed"
+            f"{API}/users/{USER}/repos?per_page=30&page={page}&type=owner&sort=pushed"
         )
         items.extend(batch)
         if len(batch) < 30 or 'rel="next"' not in header.get("Link", ""):
@@ -142,6 +159,11 @@ def stats_card(user: dict, items: list[dict], collection: dict, days: list[dict]
             f'<text x="{mx}" y="184" font-family="{FONT}" font-size="9.5" fill="#8B949E">{label}</text>'
         )
 
+    if private_year:
+        note = f"Includes {private_year:,} contributions in private repositories."
+    else:
+        note = "Public activity only — recent work also ships in private repos."
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="700" height="200" viewBox="0 0 700 200" role="img" aria-labelledby="title desc">
   <title id="title">{esc(user.get("name") or USER)} — GitHub at a glance</title>
   <desc id="desc">{total_year:,} contributions in the last year, {len(public_all)} public repositories and {stars} stars.</desc>
@@ -150,7 +172,7 @@ def stats_card(user: dict, items: list[dict], collection: dict, days: list[dict]
   <text x="41" y="35" font-family="{FONT}" font-size="9.5" letter-spacing="2.2" fill="#8B949E">GITHUB AT A GLANCE</text>
   <text x="30" y="102" font-family="{FONT}" font-size="52" font-weight="700" fill="#F0F6FC">{total_year:,}</text>
   <text x="30" y="123" font-family="{FONT}" font-size="11" fill="#8B949E">contributions · last 12 months</text>
-  <text x="30" y="142" font-family="{FONT}" font-size="9" fill="#6E7681">Includes {private_year:,} contributions in private repositories.</text>
+  <text x="30" y="142" font-family="{FONT}" font-size="9" fill="#6E7681">{esc(note)}</text>
   <line x1="336" y1="58" x2="336" y2="150" stroke="#21262D"/>
   {"".join(metric_svg)}
   <text x="{chart_x}" y="48" font-family="{FONT}" font-size="8.5" letter-spacing="1.8" fill="#8B949E">CONTRIBUTIONS / MONTH</text>
@@ -194,7 +216,7 @@ def languages_card(rows: list[tuple[str, float]], lang_count: int) -> str:
   <circle cx="30" cy="31" r="3" fill="#818CF8"/>
   <text x="41" y="35" font-family="{FONT}" font-size="9.5" letter-spacing="2.2" fill="#8B949E">TOP LANGUAGES</text>
   <text x="30" y="54" font-family="{FONT}" font-size="9" fill="#6E7681">by bytes · public original repositories</text>
-  <text x="670" y="54" text-anchor="end" font-family="{FONT}" font-size="9" fill="#6E7681">{lang_count} languages across all original repos</text>
+  <text x="670" y="54" text-anchor="end" font-family="{FONT}" font-size="9" fill="#6E7681">{lang_count} languages across my repositories</text>
   {"".join(row_svg)}
 </svg>
 '''
