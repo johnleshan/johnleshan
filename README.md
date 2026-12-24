@@ -159,7 +159,6 @@ Two years in, I've shipped across web, mobile and messaging channels. I care abo
 
 - **🏥 <a href="https://www.mobitens.co.ke">MobiTens</a>** — tele-rehabilitation platform — 3D pain mapping, clinician alerts, bilingual patient experience and a mobile build. Node, PostgreSQL, Socket.IO, Capacitor.
 - **🎓 <a href="https://unicabinet-ai.onrender.com">UniCabinet AI</a>** — university document intelligence — RAG chat with OCR and reranking, role-based access and two-tier approvals. FastAPI, Qdrant, MinIO, PostgreSQL, Docker.
-- **📝 <a href="https://proposal-gen-umber.vercel.app">Proposal Generator</a>** — grant & publication generator — funder-call analysis, multi-model LLM routing, dataset analysis and formatted DOCX export. FastAPI, Next.js, pandas.
 - **🤖 <a href="https://unibot-ai.vercel.app">Unibot AI</a>** — RAG student-assistant chatbot for a 15,000+ student population. Gemini, React, TypeScript, Node.js, Docker.
 - **🏭 Predictive maintenance** — XGBoost failure prediction with WhatsApp, SMS and USSD alerts designed for low-connectivity environments.
 
